@@ -10,6 +10,7 @@ from app.api.v1.deps import get_current_user
 from app.db.session import get_db
 from app.models.user import User
 from app.repositories.user_repository import UserRepository
+from app.repositories.workspace_repository import WorkspaceRepository
 from app.schemas.auth import (
     LoginRequest,
     RefreshRequest,
@@ -19,7 +20,6 @@ from app.schemas.auth import (
 )
 from app.services.auth_service import AuthError, AuthService
 from app.services.workspace_service import WorkspaceService
-from app.repositories.workspace_repository import WorkspaceRepository
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 

@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import uuid
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, datetime
 
 
 @dataclass
@@ -19,8 +19,8 @@ class WorkspaceEntity:
     updated_at: datetime
 
     @classmethod
-    def create(cls, *, name: str, slug: str) -> "WorkspaceEntity":
-        now = datetime.utcnow()
+    def create(cls, *, name: str, slug: str) -> WorkspaceEntity:
+        now = datetime.now(UTC)
         return cls(
             id=uuid.uuid4(),
             name=name.strip(),

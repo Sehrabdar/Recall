@@ -1,13 +1,13 @@
 import asyncio
 from logging.config import fileConfig
 
-from alembic import context
 from sqlalchemy import pool
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
+import app.models  # noqa: F401 — import triggers registration of all ORM tables with Base.metadata
+from alembic import context
 from app.config import get_settings
 from app.db.base import Base
-import app.models  # noqa: F401 — import triggers registration of all ORM tables with Base.metadata
 
 config = context.config
 settings = get_settings()

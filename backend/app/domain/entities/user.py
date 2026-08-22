@@ -6,8 +6,8 @@ Pure Python dataclass — zero framework or vendor imports.
 from __future__ import annotations
 
 import uuid
-from dataclasses import dataclass, field
-from datetime import datetime
+from dataclasses import dataclass
+from datetime import UTC, datetime
 
 
 @dataclass
@@ -28,8 +28,8 @@ class UserEntity:
         email: str,
         full_name: str,
         hashed_password: str,
-    ) -> "UserEntity":
-        now = datetime.utcnow()
+    ) -> UserEntity:
+        now = datetime.now(UTC)
         return cls(
             id=uuid.uuid4(),
             email=email.lower().strip(),

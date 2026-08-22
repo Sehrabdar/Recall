@@ -1,5 +1,7 @@
+import enum
 import uuid
 from datetime import datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import DateTime, Enum, ForeignKey, String, UniqueConstraint, func
 from sqlalchemy.dialects.postgresql import UUID
@@ -7,7 +9,8 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
 
-import enum
+if TYPE_CHECKING:
+    from app.models.user import User
 
 
 class WorkspaceRole(str, enum.Enum):
@@ -65,7 +68,7 @@ class WorkspaceMember(Base):
 
     # Relationships
     workspace: Mapped["Workspace"] = relationship("Workspace", back_populates="members")
-    user: Mapped["User"] = relationship(  # noqa: F821
+    user: Mapped["User"] = relationship(
         "User", back_populates="workspace_memberships"
     )
 

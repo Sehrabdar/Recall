@@ -6,16 +6,14 @@ Uses an in-memory fake repository — no database, no HTTP, no Docker required.
 from __future__ import annotations
 
 import uuid
-from datetime import datetime
-from typing import Optional
+from datetime import UTC, datetime
 
 import pytest
 
-from app.core.security import hash_password, verify_password, decode_token
+from app.core.security import decode_token, verify_password
 from app.domain.interfaces.user_repository import AbstractUserRepository
 from app.models.user import User
 from app.services.auth_service import AuthError, AuthService
-
 
 # ---------------------------------------------------------------------------
 # Fake repository (in-memory, deterministic)
@@ -39,16 +37,16 @@ class FakeUserRepository(AbstractUserRepository):
             hashed_password=hashed_password,
             is_active=True,
             is_verified=False,
-            created_at=datetime.utcnow(),
-            updated_at=datetime.utcnow(),
+            created_at=datetime.now(UTC),
+            updated_at=datetime.now(UTC),
         )
         self._store[user.id] = user
         return user
 
-    async def get_by_id(self, user_id: uuid.UUID) -> Optional[User]:
+    async def get_by_id(self, user_id: uuid.UUID) -> User | None:
         return self._store.get(user_id)
 
-    async def get_by_email(self, email: str) -> Optional[User]:
+    async def get_by_email(self, email: str) -> User | None:
         email = email.lower().strip()
         return next((u for u in self._store.values() if u.email == email), None)
 

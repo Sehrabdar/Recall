@@ -18,7 +18,13 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: ruff check .
       - run: mypy app
-      - run: pytest
+      - name: Run tests
+        env:
+          JWT_SECRET: test-secret-key-12345
+          DATABASE_URL: postgresql+asyncpg://app:app@localhost:5432/meetingdb
+          REDIS_URL: redis://localhost:6379/0
+          QDRANT_URL: http://localhost:6333
+        run: pytest
 
   frontend:
     runs-on: ubuntu-latest

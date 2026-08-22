@@ -7,7 +7,7 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from app.config import get_settings
 from app.db.base import Base
-# import app.models  # noqa  -- uncomment once models exist, so autogenerate sees them
+import app.models  # noqa: F401 — import triggers registration of all ORM tables with Base.metadata
 
 config = context.config
 settings = get_settings()

@@ -1,4 +1,5 @@
 from functools import lru_cache
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -7,9 +8,9 @@ class Settings(BaseSettings):
 
     environment: str = "development"
 
-    database_url: str
-    redis_url: str
-    qdrant_url: str
+    database_url: str = "postgresql+asyncpg://app:app@localhost:5432/meetingdb"
+    redis_url: str = "redis://localhost:6379/0"
+    qdrant_url: str = "http://localhost:6333"
 
     ai_provider: str = "ollama"
     ollama_base_url: str = "http://ollama:11434"
@@ -17,7 +18,7 @@ class Settings(BaseSettings):
     anthropic_api_key: str | None = None
     gemini_api_key: str | None = None
 
-    jwt_secret: str
+    jwt_secret: str = "test-secret-key-12345"
     jwt_algorithm: str = "HS256"
     access_token_ttl_min: int = 15
     refresh_token_ttl_days: int = 14

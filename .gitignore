@@ -19,3 +19,5 @@ node_modules/
 postgres_data/
 redis_data/
 qdrant_data/
+
+trial.md

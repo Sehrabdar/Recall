@@ -13,8 +13,9 @@ dependencies = [
     "redis>=5.0",
     "celery>=5.3",
     "python-jose[cryptography]>=3.3",
-    "passlib[bcrypt]>=1.7",
+    "bcrypt>=4.0",
     "python-multipart>=0.0.9",
+    "email-validator>=2.1",
 ]
 
 [project.optional-dependencies]
@@ -25,11 +26,18 @@ dev = [
     "ruff>=0.4",
     "mypy>=1.9",
 ]
+
 [tool.setuptools.packages.find]
 include = ["app*"]
 
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+
 [tool.ruff]
 line-length = 100
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.params.Depends", "fastapi.Query", "fastapi.Path", "fastapi.Body", "fastapi.Header", "fastapi.Cookie", "fastapi.Form", "fastapi.File", "fastapi.Security"]
 
 [tool.mypy]
 python_version = "3.11"
